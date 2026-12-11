@@ -1,0 +1,34 @@
+class Solution {
+    public String compressedString(String word) {
+        char arr[] = word.toCharArray();
+        String str = "";
+        int i = 0;
+        int j;
+        while (i < word.length()) {
+            int count = 1;
+            for (j = i + 1; j < word.length(); j++) {
+                if (arr[i] == arr[j]) {
+                    count++;
+                    if (count == 9) {
+                        str += count + "" + arr[i];
+                        i = j + 1;
+                        break;
+                    }
+
+                } else {
+                    str += count + "" + arr[i];
+                    count = 1;
+                    i = j;
+                    break;
+                }
+
+            }
+            if (j == word.length()) {
+                str += count + "" + arr[i];
+                i = j;
+            }
+
+        }
+        return str;
+    }
+}
